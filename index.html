@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lonavala Trip 2026 | The Gang</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{--gd:#1a3a2a;--gm:#2d5a3d;--gl:#4a8c5c;--mist:#c8dfd0;--gold:#e8b84b;--cream:#f7f4ee;--text:#1e2d25;}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+    .hero{min-height:100vh;background:linear-gradient(155deg,#081510 0%,#1a3a2a 50%,#2d5a3d 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1rem;position:relative;overflow:hidden;}
+    .hero-bg-svg{position:absolute;inset:0;opacity:.08;pointer-events:none;width:100%;height:100%}
+    .hero-badge{background:rgba(232,184,75,.15);border:1px solid rgba(232,184,75,.5);color:var(--gold);font-size:.75rem;letter-spacing:.2em;font-weight:700;padding:.35rem 1.2rem;border-radius:50px;text-transform:uppercase;margin-bottom:1.4rem;position:relative;}
+    .hero h1{font-size:clamp(2.6rem,8vw,5.5rem);font-weight:900;color:#fff;line-height:1.05;letter-spacing:-.03em;position:relative;text-shadow:0 4px 32px rgba(0,0,0,.6);}
+    .hero h1 span{color:var(--gold)}
+    .hero-sub{color:var(--mist);font-size:1.05rem;margin-top:.9rem;max-width:500px;position:relative;opacity:.9}
+    .hero-pills{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:1.8rem;position:relative}
+    .hero-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:50px;padding:.38rem 1rem;font-size:.83rem;display:flex;align-items:center;gap:.4rem;}
+    .hero-pill i{color:var(--gold)}
+    .scroll-down{position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.4);font-size:.75rem;letter-spacing:.12em;display:flex;flex-direction:column;align-items:center;gap:.3rem;animation:bob 2s ease-in-out infinite;}
+    @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+    .snav{position:sticky;top:0;z-index:999;background:var(--gd);box-shadow:0 2px 14px rgba(0,0,0,.35)}
+    .snav-inner{display:flex;align-items:center;justify-content:space-between;padding:.65rem 1.5rem;max-width:1200px;margin:0 auto}
+    .snav-brand{color:var(--gold);font-weight:800;font-size:.95rem;text-decoration:none}
+    .snav-links{display:flex;gap:1.3rem;list-style:none}
+    .snav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.82rem;transition:color .2s}
+    .snav-links a:hover{color:var(--gold)}
+    @media(max-width:580px){.snav-links{display:none}}
+    section{padding:4.5rem 1rem}
+    .s-label{font-size:.7rem;font-weight:700;letter-spacing:.22em;color:var(--gl);text-transform:uppercase;margin-bottom:.45rem}
+    .s-title{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:900;color:var(--gd);line-height:1.1}
+    .s-line{width:44px;height:3px;background:var(--gold);border-radius:2px;margin:1rem 0 2rem}
+    #tripinfo{background:var(--gd)}
+    #tripinfo .s-title{color:#fff}
+    #tripinfo .s-label{color:var(--gold)}
+    .ic{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:1.4rem;text-align:center;transition:transform .22s,background .22s}
+    .ic:hover{background:rgba(255,255,255,.13);transform:translateY(-4px)}
+    .ic .em{font-size:1.9rem;margin-bottom:.55rem}
+    .ic h5{color:var(--gold);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;margin-bottom:.25rem}
+    .ic p{color:#cde8d8;font-weight:700;font-size:.97rem}
+    .ic small{color:rgba(255,255,255,.45);font-size:.76rem}
+    .route-box{background:rgba(232,184,75,.1);border:1px dashed rgba(232,184,75,.45);border-radius:12px;padding:1rem 1.4rem;color:#cde8d8;font-size:.88rem;margin-top:1.8rem}
+    .route-box strong{color:var(--gold)}
+    .pickup-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:1.4rem 1.6rem;margin-top:1.4rem}
+    .pickup-box .pb-title{color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.1rem}
+    .prow{display:flex;align-items:flex-start;gap:.9rem;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.08)}
+    .prow:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+    .picon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+    .pi-gold{background:rgba(232,184,75,.2);color:var(--gold)}
+    .pi-blue{background:rgba(74,140,220,.25);color:#90c8ff}
+    .pi-red{background:rgba(220,80,80,.25);color:#ffaaaa}
+    .pi-green{background:rgba(74,180,100,.25);color:#90ffb0}
+    .pinfo p{color:#cde8d8;font-size:.9rem;font-weight:700;margin:0 0 .15rem}
+    .pinfo small{color:rgba(255,255,255,.45);font-size:.76rem;line-height:1.5;display:block}
+    .pchips{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.45rem}
+    .pchip{border-radius:50px;padding:.2rem .7rem;font-size:.75rem;font-weight:700}
+    .pchip-gold{background:rgba(232,184,75,.18);border:1px solid rgba(232,184,75,.4);color:var(--gold)}
+    .pchip-blue{background:rgba(74,140,220,.2);border:1px solid rgba(74,140,220,.4);color:#90c8ff}
+    .pchip-red{background:rgba(220,80,80,.2);border:1px solid rgba(220,80,80,.4);color:#ffaaaa}
+    .mchip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:50px;padding:.25rem .8rem;font-size:.78rem;display:flex;align-items:center;gap:.3rem}
+    .mchip i{color:var(--gold);font-size:.7rem}
+    #itinerary{background:var(--cream)}
+    .tl{position:relative;padding-left:2.2rem}
+    .tl::before{content:'';position:absolute;left:.6rem;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(to bottom,var(--gl),var(--mist));border-radius:2px}
+    .tl-item{position:relative;margin-bottom:2rem;padding-left:1rem}
+    .tl-dot{position:absolute;left:-2.15rem;top:.35rem;width:17px;height:17px;border-radius:50%;background:var(--gold);border:3px solid #f7f4ee;box-shadow:0 0 0 3px rgba(232,184,75,.25)}
+    .tl-time{font-size:.7rem;font-weight:700;color:var(--gl);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.2rem}
+    .tl-head{font-weight:800;font-size:1rem;color:var(--gd)}
+    .tl-body{font-size:.88rem;color:#4a6050;margin-top:.25rem;line-height:1.6}
+    .tl-body strong{color:var(--gd)}
+    .tl-hl{background:rgba(232,184,75,.12);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:.45rem .9rem;margin-top:.5rem;font-size:.83rem;color:var(--gd);font-weight:700}
+    #viewpoints{background:#eef4ee}
+    .vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem}
+    .vp-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.07);transition:transform .25s,box-shadow .25s}
+    .vp-card:hover{transform:translateY(-6px);box-shadow:0 14px 36px rgba(0,0,0,.13)}
+    .vp-img{position:relative;height:200px;overflow:hidden}
+    .vp-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem}
+    .vp-placeholder .pl-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:700}
+    .vp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s,transform .4s}
+    .vp-img img.shown{opacity:1}
+    .vp-card:hover .vp-img img.shown{transform:scale(1.06)}
+    .vp-num{position:absolute;top:.75rem;left:.75rem;z-index:3;background:var(--gd);color:var(--gold);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.82rem}
+    .vp-star{position:absolute;top:.75rem;right:.75rem;z-index:3;background:rgba(0,0,0,.62);color:#ffd700;font-size:.76rem;font-weight:700;padding:.22rem .6rem;border-radius:50px;display:flex;align-items:center;gap:.2rem}
+    .vp-body{padding:1.15rem}
+    .vp-body h5{font-weight:800;font-size:.98rem;color:var(--gd);margin-bottom:.25rem}
+    .vp-body p{font-size:.83rem;color:#556060;line-height:1.55;margin-bottom:.7rem}
+    .vp-addr{font-size:.76rem;color:#7a8c80;display:flex;gap:.3rem;margin-bottom:.55rem;align-items:flex-start}
+    .vp-addr i{color:var(--gl);margin-top:.12rem;flex-shrink:0}
+    .vp-hours{font-size:.75rem;color:#7a8c80;margin-bottom:.85rem;display:flex;gap:.3rem;align-items:center}
+    .vp-hours i{color:var(--gl)}
+    .vp-btns{display:flex;gap:.5rem}
+    .btn-gm{flex:1;background:var(--gd);color:#fff;border:none;border-radius:10px;padding:.48rem .6rem;font-size:.78rem;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.35rem;transition:background .2s}
+    .btn-gm:hover{background:var(--gl);color:#fff}
+    .btn-pin{background:var(--gold);color:var(--gd);border:none;border-radius:10px;padding:.48rem .75rem;font-size:.84rem;text-decoration:none;display:flex;align-items:center;justify-content:center;font-weight:800;transition:opacity .2s}
+    .btn-pin:hover{opacity:.82;color:var(--gd)}
+    #tips{background:var(--cream)}
+    .tip{background:#fff;border-radius:14px;padding:1.3rem;border-left:4px solid var(--gl);box-shadow:0 2px 10px rgba(0,0,0,.05)}
+    .tip h6{font-weight:800;color:var(--gd);margin-bottom:.35rem;display:flex;align-items:center;gap:.4rem}
+    .tip p{font-size:.86rem;color:#556060;margin:0;line-height:1.55}
+    footer{background:var(--gd);color:rgba(255,255,255,.55);text-align:center;padding:2rem 1rem;font-size:.83rem}
+    footer strong{color:var(--gold)}
+    .fi{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+    .fi.vis{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <svg class="hero-bg-svg" viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <path d="M0 600 Q200 320 400 400 Q600 480 800 300 Q1000 120 1200 250 L1200 600Z" fill="#4a8c5c"/>
+    <path d="M0 600 Q150 420 350 460 Q550 500 750 380 Q950 260 1200 350 L1200 600Z" fill="#2d5a3d"/>
+    <path d="M0 600 Q100 500 300 510 Q500 520 700 460 Q900 400 1200 430 L1200 600Z" fill="#1a3a2a"/>
+  </svg>
+  <div class="hero-badge">&#127807; Monsoon Road Trip &middot; 2026</div>
+  <h1>Hyderabad<br/>to <span>Lonavala</span></h1>
+  <p class="hero-sub">5 dost. 1 Dzire. Misty Sahyadri magic &mdash; Jun 26&ndash;29, 2026</p>
+  <div class="hero-pills">
+    <span class="hero-pill"><i class="fas fa-users"></i> Sikendar &middot; Sohail &middot; Faiz &middot; Naser &middot; Om</span>
+    <span class="hero-pill"><i class="fas fa-car"></i> Maruti Dzire</span>
+    <span class="hero-pill"><i class="fas fa-road"></i> ~640 km each way</span>
+    <span class="hero-pill"><i class="fas fa-mountain"></i> 10 Viewpoints</span>
+  </div>
+  <div class="scroll-down"><i class="fas fa-chevron-down"></i><span>scroll</span></div>
+</section>
+
+<nav class="snav">
+  <div class="snav-inner">
+    <a href="#" class="snav-brand">&#127956;&#65039; Lonavala 2026</a>
+    <ul class="snav-links">
+      <li><a href="#tripinfo">Trip Info</a></li>
+      <li><a href="#itinerary">Itinerary</a></li>
+      <li><a href="#viewpoints">Viewpoints</a></li>
+      <li><a href="#tips">Tips</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="tripinfo">
+  <div class="container" style="max-width:1100px">
+    <p class="s-label">The Plan</p>
+    <h2 class="s-title">Trip at a Glance</h2>
+    <div class="s-line" style="background:var(--gold)"></div>
+    <div class="row g-3 mb-2">
+      <div class="col-6 col-md-3 fi"><div class="ic"><div class="em">&#128663;</div><h5>Vehicle</h5><p>Maruti Dzire</p><small>5 seats &middot; AC</small></div></div>
+      <div class="col-6 col-md-3 fi"><div class="ic"><div class="em">&#128101;</div><h5>Crew</h5><p>5 Friends</p><small>Full squad</small></div></div>
+      <div class="col-6 col-md-3 fi"><div class="ic"><div class="em">&#127769;</div><h5>Departure</h5><p>26 Jun, 10 PM</p><small>Night drive from HYD</small></div></div>
+      <div class="col-6 col-md-3 fi"><div class="ic"><div class="em">&#127937;</div><h5>Return</h5><p>29 Jun, 11 AM</p><small>Back in Hyderabad</small></div></div>
+    </div>
+
+    <div class="pickup-box fi">
+      <div class="pb-title"><i class="fas fa-map-pin"></i> &nbsp;Pickup Route &mdash; 26 June, 10:00 PM Night Start</div>
+
+      <div class="prow">
+        <div class="picon pi-gold"><i class="fas fa-key"></i></div>
+        <div class="pinfo">
+          <p>Stop 1 &mdash; DRDO Township, Kanchanbagh</p>
+          <small>South-East Hyderabad &middot; Pincode 500058<br/>Car collected here &middot; <strong style="color:var(--gold)">10:00 PM sharp</strong></small>
+          <div class="pchips">
+            <span class="pchip pchip-gold">&#128273; Om Verma</span>
+            <span class="pchip pchip-gold">&#128273; Naser</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prow">
+        <div class="picon pi-blue"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="pinfo">
+          <p>Stop 2 &mdash; Upperpally, Metro Pillar No. 217</p>
+          <small>Upperpally &middot; Hyderabad &middot; Pincode 500052<br/>Pickup approx <strong style="color:#90c8ff">~10:20 PM</strong> &middot; 8 km from DRDO</small>
+          <div class="pchips">
+            <span class="pchip pchip-blue">&#128100; Sikendar</span>
+            <span class="pchip pchip-blue">&#128100; Faiz</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prow">
+        <div class="picon pi-red"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="pinfo">
+          <p>Stop 3 &mdash; Hudgi, Karnataka</p>
+          <small>Hudgi Village &middot; Karnataka &middot; Pincode 585329<br/>On NH65 route &middot; pickup approx <strong style="color:#ffaaaa">~1:00&ndash;1:30 AM</strong> &middot; ~190 km from HYD</small>
+          <div class="pchips">
+            <span class="pchip pchip-red">&#128100; Sohail</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prow" style="background:rgba(74,180,100,.07);border-radius:10px;padding:.85rem;border-bottom:none">
+        <div class="picon pi-green"><i class="fas fa-rocket"></i></div>
+        <div class="pinfo">
+          <p>&#128640; All 5 on Board &mdash; NH65 Full Throttle!</p>
+          <small>After Hudgi pickup &middot; Push to Solapur &rarr; Pune Expressway &rarr; Lonavala<br/>ETA Lonavala: <strong style="color:#90ffb0">7:30&ndash;8:00 AM on 27 Jun</strong></small>
+          <div class="pchips" style="margin-top:.5rem">
+            <span class="mchip"><i class="fas fa-user"></i> Om Verma</span>
+            <span class="mchip"><i class="fas fa-user"></i> Naser</span>
+            <span class="mchip"><i class="fas fa-user"></i> Sikendar</span>
+            <span class="mchip"><i class="fas fa-user"></i> Faiz</span>
+            <span class="mchip"><i class="fas fa-user"></i> Sohail</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="route-box fi">
+      <i class="fas fa-route" style="color:var(--gold)"></i>&nbsp;
+      <strong>Full Route:</strong> DRDO Kanchanbagh (10 PM) &rarr; Upperpally Pillar 217 &rarr; NH65 &rarr; Hudgi Karnataka &rarr; Gulbarga &rarr; Solapur &rarr; Pune Expressway &rarr; Lonavala
+      &nbsp;|&nbsp;<strong>~640 km &middot; ~9&ndash;10 hrs</strong>
+      &nbsp;|&nbsp;<strong>Fuel:</strong> Gulbarga (~220 km) &middot; Solapur (~400 km)
+    </div>
+  </div>
+</section>
+
+<section id="itinerary">
+  <div class="container" style="max-width:700px">
+    <p class="s-label">Day by Day</p>
+    <h2 class="s-title">Itinerary</h2>
+    <div class="s-line"></div>
+    <div class="tl">
+
+      <div class="tl-item fi">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Fri 26 Jun &middot; 10:00 PM</div>
+        <div class="tl-head">&#128663; Car Pickup &mdash; DRDO Township, Kanchanbagh (500058)</div>
+        <div class="tl-body"><strong>Om Verma &amp; Naser</strong> collect the Dzire. Fill up full tank. Load luggage. Depart exactly 10 PM.</div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Fri 26 Jun &middot; ~10:20 PM</div>
+        <div class="tl-head">&#128652; Pickup &mdash; Upperpally Metro Pillar No. 217 (500052)</div>
+        <div class="tl-body"><strong>Sikendar &amp; Faiz</strong> board at Metro Pillar 217, Upperpally. 5-min stop, then straight to NH65.</div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Sat 27 Jun &middot; ~1:00&ndash;1:30 AM</div>
+        <div class="tl-head">&#128652; Pickup &mdash; Hudgi, Karnataka (585329)</div>
+        <div class="tl-body"><strong>Sohail</strong> boards at Hudgi &mdash; right on NH65, no detour! Chai break here. All 5 finally together. Push on to Solapur.</div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Sat 27 Jun &middot; ~4:00 AM</div>
+        <div class="tl-head">&#9981;&#65039; Fuel + Dhaba Stop &mdash; Solapur</div>
+        <div class="tl-body">Refuel near Solapur. Hot dal tadka + paratha at highway dhaba. 20-min break. Final push via Pune Expressway.</div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Sat 27 Jun &middot; 7:30&ndash;8:00 AM</div>
+        <div class="tl-head">&#127968; Arrive Lonavala &mdash; Check In + Rest</div>
+        <div class="tl-body">Check in, freshen up. Roadside Maggi + masala chai is compulsory. Rest until noon.</div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Sat 27 Jun &middot; 12:00 PM &larr; FULL DAY BEGINS</div>
+        <div class="tl-head">&#127754; Bhushi Dam + Lonavala Lake Scenic View</div>
+        <div class="tl-body">Bhushi Dam monsoon water over the steps &mdash; absolute madness! Then Lonavala Lake viewpoint for the mist &amp; hills.</div>
+        <div class="tl-hl">&#9200; Full Day Window: Sat 27 Jun 12:00 PM &rarr; Sun 28 Jun 12:00 PM</div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Sat 27 Jun &middot; 3:00 PM</div>
+        <div class="tl-head">&#127956; Khandala Ghat + Rajmachi Point</div>
+        <div class="tl-body">Bird's-eye valley views. Clouds rolling through the ghat. Roasted corn &amp; snacks at roadside stalls.</div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Sat 27 Jun &middot; 5:30 PM</div>
+        <div class="tl-head">&#127749; Sunset at Tiger's Leap</div>
+        <div class="tl-body">650 m cliff drop at golden hour. Misty valleys, golden light, best photo opportunity of the trip. Stay for 1 hour.</div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Sat 27 Jun &middot; 9:00 PM</div>
+        <div class="tl-head">&#127860; Dinner + Lonavala Market</div>
+        <div class="tl-body">Dinner at a local restaurant. Chikki from Cooper's or Maganlal's. Night stroll on market street. Hotel by midnight.</div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Sun 28 Jun &middot; 6:30 AM</div>
+        <div class="tl-head">&#127748; Sunrise &mdash; Golden Valley + Tungarli Dam</div>
+        <div class="tl-body">Early start for golden light &amp; mist. Golden Valley full-city panorama, then Tungarli Dam walk. Chai at dam stalls.</div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Sun 28 Jun &middot; 9:00 AM</div>
+        <div class="tl-head">&#127963;&#65039; Karla Caves + Bhaja Caves + Kune Falls</div>
+        <div class="tl-body">2000-year-old Buddhist rock caves &mdash; stunning! Kune Falls three-tiered viewpoint in the mist. Wrap by 11:30 AM.</div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Sun 28 Jun &middot; 12:00 PM &larr; FULL DAY ENDS</div>
+        <div class="tl-head">&#128717; Checkout + Chikki + Rest</div>
+        <div class="tl-body">Hotel checkout. Last round of chikki, fudge &amp; lemon squash shopping. Short rest before the long drive home.</div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Mon 29 Jun &middot; 12:00 AM</div>
+        <div class="tl-head">&#127937; Return Drive &mdash; Midnight Departure</div>
+        <div class="tl-body">Same NH65 route back. Drop Sohail at Hudgi &rarr; Drop Sikendar &amp; Faiz at Upperpally Pillar 217 &rarr; Return car at DRDO Kanchanbagh.<br/><strong>ETA Hyderabad: 11:00 AM, 29 Jun</strong></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="viewpoints">
+  <div class="container" style="max-width:1200px">
+    <p class="s-label">Must-Visit Spots</p>
+    <h2 class="s-title">10 Viewpoints to Cover</h2>
+    <div class="s-line"></div>
+    <div class="vp-grid" id="vpGrid"></div>
+  </div>
+</section>
+
+<section id="tips">
+  <div class="container" style="max-width:900px">
+    <p class="s-label">Traveller Advice</p>
+    <h2 class="s-title">Tips for the Trip</h2>
+    <div class="s-line"></div>
+    <div class="row g-3">
+      <div class="col-md-6 fi"><div class="tip"><h6><i class="fas fa-cloud-rain" style="color:var(--gl)"></i> Monsoon Ready</h6><p>June is peak monsoon in Lonavala. Pack raincoats, waterproof bags, extra footwear. Ghat roads get slippery &mdash; always drive slow.</p></div></div>
+      <div class="col-md-6 fi"><div class="tip"><h6><i class="fas fa-gas-pump" style="color:var(--gl)"></i> Fuel Strategy</h6><p>Full tank at DRDO Kanchanbagh (10 PM). Refuel at Gulbarga (~220 km) and again at Solapur (~400 km). Don't rely on ghat stations.</p></div></div>
+      <div class="col-md-6 fi"><div class="tip"><h6><i class="fas fa-moon" style="color:var(--gl)"></i> Night Drive Safety</h6><p>Swap drivers every 2 hours. Sohail pickup at Hudgi is right on NH65 &mdash; no detour. Carry coffee, snacks. Use Pune Expressway bypass.</p></div></div>
+      <div class="col-md-6 fi"><div class="tip"><h6><i class="fas fa-hotel" style="color:var(--gl)"></i> Book Hotel ASAP</h6><p>Lonavala is PACKED in monsoon weekends! Book now on MakeMyTrip/Booking.com. Budget Rs 1500&ndash;2500/night. Near market is ideal.</p></div></div>
+      <div class="col-md-6 fi"><div class="tip"><h6><i class="fas fa-utensils" style="color:var(--gl)"></i> Must-Eat</h6><p>Chikki from Cooper's. Maggi at every viewpoint. Dal tadka dhaba on NH65 at 3 AM hits different. Fudge from market street.</p></div></div>
+      <div class="col-md-6 fi"><div class="tip"><h6><i class="fas fa-camera" style="color:var(--gl)"></i> Photography</h6><p>Carry microfibre cloth &mdash; lenses fog in monsoon. Tiger Point at 6 AM sunrise = dream shots. Bhushi Dam from the bridge above.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&#127956;&#65039; Made for <strong>Sikendar &middot; Sohail &middot; Faiz &middot; Naser &middot; Om Verma</strong> &mdash; the original gang</p>
+  <p style="margin-top:.4rem;font-size:.76rem">DRDO Kanchanbagh &rarr; Upperpally Pillar 217 &rarr; Hudgi KA &rarr; NH65 &rarr; Lonavala &nbsp;|&nbsp; Jun 26&ndash;29, 2026 &nbsp;|&nbsp; Drive safe &#127807;</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+const VP = [
+  {n:1,name:"Tiger's Leap (Tiger Point)",desc:"The crown jewel — a sheer 650 m cliff drop with sweeping valley views. Misty clouds roll in during monsoon. Best at sunrise or sunset. Absolute must.",addr:"Kurvande, Maharashtra 410401",lat:18.696087,lng:73.385235,rating:"4.5",hours:"Open 24 hours",pid:"ChIJ30jHY-wD6DsRSuDDJvPcQLQ",seed:200},
+  {n:2,name:"Khandala Ghat View Point",desc:"Bird's-eye view of Bore Ghat, deep valleys & the Mumbai-Pune Expressway winding through mountains. Magical at dusk.",addr:"NH 48, Tiger Valley, Khandala 410301",lat:18.7704764,lng:73.3649960,rating:"4.6",hours:"Open 24 hours",pid:"ChIJ-5jUKSwH6DsRJ3Ub1v15RK4",seed:201},
+  {n:3,name:"Bhushi Dam",desc:"Lonavala's most iconic monsoon spot. Water cascades over stone steps — wade right in! Very crowded but absolutely unmissable.",addr:"Bhushi Dam, Lonavala, Maharashtra",lat:18.7224264,lng:73.3962885,rating:"4.2",hours:"Open 24 hours",pid:"ChIJSXUDsWEB6DsRGK56_D4p-A8",seed:202},
+  {n:4,name:"Lonavala Lake Scenic View",desc:"Elevated viewpoint over the shimmering lake ringed by misty green hills. Stunning at sunset when fog rolls across the valley.",addr:"Jalvaayu Marg, Bhangarwadi, Lonavala",lat:18.7391471,lng:73.4081806,rating:"4.5",hours:"Open 24 hours",pid:"ChIJpQUvaG0B6DsRo95lkcpUfY4",seed:203},
+  {n:5,name:"Rajmachi Point",desc:"Highest point of Khandala Ghat. Views of Rajmachi Fort, deep valleys and the expressway. Monsoon clouds engulf the point.",addr:"Rajmachi Point, Khandala 410301",lat:18.7702116,lng:73.3670934,rating:"4.4",hours:"Open 24 hours",pid:"ChIJl-fBYCwH6DsRiRMA31A2eaY",seed:204},
+  {n:6,name:"Sunset View Point",desc:"Hidden gem near Rajmachi trek. Peaceful lake in foreground, sun dipping over Sahyadri. Less crowded — local favourite.",addr:"Trek to Rajmachi Village, Gold Valley",lat:18.7735689,lng:73.4084636,rating:"4.3",hours:"Open 24 hours",pid:"ChIJ85lubBcB6DsRFIwueQLfHw8",seed:205},
+  {n:7,name:"Tungarli Dam",desc:"Historic British-era dam with calm waters and layered green hills. Perfect for sunrise walks, chai, and moody monsoon photography.",addr:"Gold Valley, Lonavala 410403",lat:18.7749907,lng:73.408881,rating:"4.4",hours:"Open 24 hours",pid:"ChIJlVmlI-4B6DsR3P2jX5KZpYI",seed:206},
+  {n:8,name:"Golden Valley View Point",desc:"Eagle-eye panorama of entire Lonavala city and Tungarli Lake below. Wide views, quiet, less touristy. Genuinely beautiful.",addr:"Gold Valley Sector D, Lonavala 410403",lat:18.7758262,lng:73.4078882,rating:"4.4",hours:"Open 24 hours",pid:"ChIJ29dEaacB6DsR5PlRjZrOg8E",seed:207},
+  {n:9,name:"Karla Caves",desc:"2000-year-old Buddhist rock-cut caves. Massive Chaitya hall with carved pillars, ancient art, wooden-ribbed roof. A true marvel.",addr:"Ekvira Devi Rd, Karla, Lonavala 410405",lat:18.7832875,lng:73.4704531,rating:"4.4",hours:"9:00 AM – 5:00 PM",pid:"ChIJ00EhToOqwjsRdm0blvace3o",seed:208},
+  {n:10,name:"Kune Falls",desc:"Three-tiered waterfall cascading ~200 m. Best from Khandala Monkey Point. Absolutely thundering in June–July monsoon season.",addr:"Kune Village, Khandala 410302",lat:18.763801,lng:73.3761017,rating:"4.2",hours:"Open 24 hours",pid:"ChIJmafgFCgB6DsRfcomPe6LKY0",seed:209}
+];
+
+const GRAD=[
+  ['#0d2b1a','#2d6040'],['#0d1e2b','#2d506a'],['#1e0d2b','#5a2d6a'],
+  ['#2b1e0d','#6a5030'],['#0d2b20','#2d6a50'],['#0d2b2b','#2d6a6a'],
+  ['#1e2b0d','#506a2d'],['#2b0d1e','#6a2d50'],['#0d2b1a','#2d6040'],
+  ['#1e1e0d','#606030']
+];
+
+const NATURE_IMGS = [
+  "https://images.pexels.com/photos/1624438/pexels-photo-1624438.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "https://images.pexels.com/photos/1586298/pexels-photo-1586298.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "https://images.pexels.com/photos/1287145/pexels-photo-1287145.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "https://images.pexels.com/photos/3408744/pexels-photo-3408744.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "https://images.pexels.com/photos/2559941/pexels-photo-2559941.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "https://images.pexels.com/photos/1366919/pexels-photo-1366919.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "https://images.pexels.com/photos/1408221/pexels-photo-1408221.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "https://images.pexels.com/photos/4350631/pexels-photo-4350631.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "https://images.pexels.com/photos/1450082/pexels-photo-1450082.jpeg?auto=compress&cs=tinysrgb&w=600"
+];
+
+const grid = document.getElementById('vpGrid');
+VP.forEach((v,i)=>{
+  const mapsUrl=`https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lng}&query_place_id=${v.pid}`;
+  const locUrl=`https://maps.google.com/?q=${v.lat},${v.lng}`;
+  const [c1,c2]=GRAD[i];
+  const imgSrc=NATURE_IMGS[i];
+
+  const card=document.createElement('div');
+  card.className='vp-card fi';
+  card.innerHTML=`
+    <div class="vp-img">
+      <div class="vp-placeholder" style="background:linear-gradient(135deg,${c1},${c2})">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M4 36 L13 18 L21 28 L29 14 L40 36Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/><circle cx="34" cy="12" r="5" fill="rgba(255,200,60,0.35)"/></svg>
+        <div class="pl-label">${v.name.split('(')[0].trim()}</div>
+      </div>
+      <img src="${imgSrc}" alt="${v.name}" loading="lazy"
+        onload="this.classList.add('shown')"
+        onerror="this.style.display='none'"
+      />
+      <div class="vp-num">${v.n}</div>
+      <div class="vp-star"><i class="fas fa-star"></i> ${v.rating}</div>
+    </div>
+    <div class="vp-body">
+      <h5>${v.name}</h5>
+      <div class="vp-addr"><i class="fas fa-map-marker-alt"></i>${v.addr}</div>
+      <p>${v.desc}</p>
+      <div class="vp-hours"><i class="fas fa-clock"></i>${v.hours}</div>
+      <div class="vp-btns">
+        <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn-gm"><i class="fab fa-google"></i> Google Maps</a>
+        <a href="${locUrl}" target="_blank" rel="noopener" class="btn-pin" title="GPS coordinates"><i class="fas fa-crosshairs"></i></a>
+      </div>
+    </div>`;
+  grid.appendChild(card);
+});
+
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});
+},{threshold:.08});
+document.querySelectorAll('.fi').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
